@@ -1,0 +1,114 @@
+<template>
+    <lightning-card title="Account Data Table">
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6">
+                <lightning-combobox
+                    class="small-combobox"
+                    name="billingCity"
+                    label="Billing City"
+                    value={billingCity}
+                    placeholder="Select Billing City"
+                    options={billingCityOptions}
+                    onchange={handleFilterChange}
+                ></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6">
+                <lightning-combobox
+                    class="small-combobox"
+                    name="billingState"
+                    label="Billing State"
+                    value={billingState}
+                    placeholder="Select Billing State"
+                    options={billingStateOptions}
+                    onchange={handleFilterChange}
+                ></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6">
+                <lightning-combobox
+                    class="small-combobox"
+                    name="billingCountry"
+                    label="Billing Country"
+                    value={billingCountry}
+                    placeholder="Select Billing Country"
+                    options={billingCountryOptions}
+                    onchange={handleFilterChange}
+                ></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6">
+                <lightning-combobox
+                    class="small-combobox"
+                    name="shippingCity"
+                    label="Shipping City"
+                    value={shippingCity}
+                    placeholder="Select Shipping City"
+                    options={shippingCityOptions}
+                    onchange={handleFilterChange}
+                ></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6">
+                <lightning-combobox
+                    class="small-combobox"
+                    name="shippingState"
+                    label="Shipping State"
+                    value={shippingState}
+                    placeholder="Select Shipping State"
+                    options={shippingStateOptions}
+                    onchange={handleFilterChange}
+                ></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6">
+                <lightning-combobox
+                    class="small-combobox"
+                    name="shippingCountry"
+                    label="Shipping Country"
+                    value={shippingCountry}
+                    placeholder="Select Shipping Country"
+                    options={shippingCountryOptions}
+                    onchange={handleFilterChange}
+                ></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6">
+                <lightning-combobox
+                    class="small-combobox"
+                    name="type"
+                    label="Type"
+                    value={type}
+                    placeholder="Select Type"
+                    options={typeOptions}
+                    onchange={handleFilterChange}
+                ></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6">
+                <lightning-combobox
+                    class="small-combobox"
+                    name="industry"
+                    label="Industry"
+                    value={industry}
+                    placeholder="Select Industry"
+                    options={industryOptions}
+                    onchange={handleFilterChange}
+                ></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6">
+                <lightning-combobox
+                    class="small-combobox"
+                    name="recordType"
+                    label="Record Type"
+                    value={recordType}
+                    placeholder="Select Record Type"
+                    options={recordTypeOptions}
+                    onchange={handleFilterChange}
+                ></lightning-combobox>
+            </div>
+        </div>
+        <br/>
+        <lightning-datatable
+            key-field="Id"
+            data={filteredAccounts}
+            columns={columns}
+            hide-checkbox-column
+        ></lightning-datatable>
+        <br/>
+        <lightning-button label="Export to Excel" onclick={exportToExcel}></lightning-button>
+    </lightning-card>
+</template>

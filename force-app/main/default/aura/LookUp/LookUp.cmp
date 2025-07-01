@@ -1,0 +1,47 @@
+<aura:component controller="customLookup" implements="flexipage:availableForRecordHome,force:hasRecordId" access="global">
+    <aura:attribute name="objectName" type="String" default="Account"/>
+    <aura:attribute name="searchString" type="String" default=""/>
+    <aura:attribute name="records" type="List" default="[]"/>
+    <aura:attribute name="selectedRecord" type="Object"/>
+
+    <lightning:card title="CUSTOM LOOKUP">
+    
+    <div class="slds-form-element">
+        <label class="slds-form-element__label" for="search">Search</label>
+        <div class="slds-form-element__control">
+            <div class="slds-input-has-icon slds-input-has-icon_right">
+                <input type="text" id="search" class="slds-input" value="{!v.searchString}" placeholder="Search..." oninput="{!c.search}" onfocus="{!c.search}" size="75" />
+                <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right" onclick="{!c.clearSearch}" title="Clear Search">
+                    <lightning:icon iconName="utility:clear" size="x-small" />
+                </button>
+            </div>
+        </div>
+    </div>
+    
+
+    <lightning:select name="objectName" label="Object Name" value="{!v.objectName}" onchange="{!c.search}">
+        <option value="Account">Account</option>
+        <option value="Contact">Contact</option>
+        <option value="Opportunity">Opportunity</option>
+    </lightning:select>
+    
+    <aura:if isTrue="{!v.records.length >= 0}">
+        <lightning:card title="Related Records">
+            <ul>
+                <aura:iteration items="{!v.records}" var="record">
+                    <lightning:layout class="slds-m-top--small">
+                        <lightning:layoutItem size="2">
+                    <lightning:icon iconName="standard:account"/>
+                </lightning:layoutItem>
+                        <lightning:layoutItem size="10">
+                        <a onclick="{!c.selectRecord}" data-record="{!record.Id}">
+                            <strong class="custom-class">{!record.Name}</strong>
+                        </a>
+                    </lightning:layoutItem>
+                </lightning:layout>
+                </aura:iteration>
+            </ul>
+        </lightning:card>
+    </aura:if>
+</lightning:card>
+</aura:component>

@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Appointments">
+        <lightning-input type="text" label="Filter by Location" onchange={handleLocationChange}></lightning-input>
+        <lightning-button label="Filter" onclick={handleFilter}></lightning-button>
+        <lightning-datatable
+            key-field="id"
+            data={filteredAppointments}
+            columns={columns}
+            sorted-by={sortedBy}
+            sorted-direction={sortedDirection}
+            onsort={handleSort}>
+        </lightning-datatable>
+    </lightning-card>
+</template>
